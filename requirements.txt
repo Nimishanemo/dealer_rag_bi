@@ -1,0 +1,12 @@
+pandas>=2.0
+xlrd>=2.0.1
+chromadb>=0.5
+openai>=1.40
+python-dotenv>=1.0
+
+# Note: the `openai` package is used here only as an SDK client pointed at
+# Groq's OpenAI-compatible endpoint (see GROQ_BASE_URL in sql_agent.py /
+# insight_agent.py) — no OpenAI account or key is needed.
+fastapi>=0.110
+uvicorn[standard]>=0.29
+rank-bm25>=0.2

@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+data/chroma/
+# Source data contains customer PII (names, VINs, pincodes) — never commit
+data/*.xls
+data/*.xlsx
+data/*.db

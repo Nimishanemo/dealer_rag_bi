@@ -1,0 +1,338 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --c0:#080d1a;--c1:#0c1220;--c2:#101828;--c3:#162035;--c4:#1d2a42;
+  --accent:#3b82f6;--accent2:#60a5fa;--accent-dim:rgba(59,130,246,0.13);
+  --green:#10b981;--green-dim:rgba(16,185,129,0.13);
+  --amber:#f59e0b;--amber-dim:rgba(245,158,11,0.13);
+  --red:#ef4444;--red-dim:rgba(239,68,68,0.13);
+  --t1:#f0f4ff;--t2:#a8bbd4;--t3:#4e6380;--t4:#1e2d42;
+  --border:rgba(100,140,190,0.1);--border2:rgba(100,140,190,0.2);
+  --mono:'JetBrains Mono',monospace;--r:12px;--r-sm:7px;
+}
+body{background:var(--c0);color:var(--t1);font-family:var(--font-sans)}
+
+.shell{display:flex;flex-direction:column;height:680px;background:var(--c1);border:1px solid var(--border2);border-radius:var(--r)}
+
+/* topbar */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:11px 18px;border-bottom:1px solid var(--border);flex-shrink:0}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-icon{width:30px;height:30px;border-radius:8px;background:var(--accent-dim);border:1px solid rgba(59,130,246,0.3);display:flex;align-items:center;justify-content:center;color:var(--accent2);font-size:14px}
+.brand-title{font-size:13px;font-weight:500;color:var(--t1)}
+.brand-sub{font-size:11px;color:var(--t3);margin-top:1px}
+.status-pill{display:flex;align-items:center;gap:5px;font-size:11px;padding:4px 11px;border-radius:20px;border:1px solid}
+.status-pill.live{color:var(--green);background:var(--green-dim);border-color:rgba(16,185,129,0.25)}
+.status-pill.err{color:var(--red);background:var(--red-dim);border-color:rgba(239,68,68,0.25)}
+.dot-live{width:6px;height:6px;border-radius:50%;background:currentColor;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.35}}
+
+/* body */
+.body{display:flex;flex:1;overflow:hidden}
+
+/* sidebar — wider, bigger text */
+.sidebar{width:230px;border-right:1px solid var(--border);padding:16px 14px;display:flex;flex-direction:column;gap:6px;flex-shrink:0;overflow-y:auto}
+.sidebar::-webkit-scrollbar{width:3px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.sidebar-label{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.1em;color:var(--t3);padding:0 6px;margin-bottom:4px}
+.suggest-btn{width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:var(--r-sm);padding:9px 12px;cursor:pointer;line-height:1.3;transition:all 0.15s}
+.suggest-btn .sq{font-size:13.5px;font-weight:500;color:var(--t2);display:block}
+.suggest-btn .sl{font-size:11px;color:var(--t3);margin-top:2px;display:block}
+.suggest-btn:hover{background:var(--accent-dim);border-color:rgba(59,130,246,0.22)}
+.suggest-btn:hover .sq{color:var(--accent2)}
+.suggest-btn:hover .sl{color:rgba(96,165,250,0.7)}
+
+/* main */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.messages{flex:1;overflow-y:auto;padding:20px 22px;display:flex;flex-direction:column;gap:24px;scroll-behavior:smooth}
+.messages::-webkit-scrollbar{width:4px}
+.messages::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+
+/* message pairs */
+.msg-pair{display:flex;flex-direction:column;gap:10px}
+
+/* user question — prominent */
+.user-q{align-self:flex-end;max-width:75%;background:var(--c4);border:1px solid rgba(59,130,246,0.3);border-radius:var(--r) var(--r) 3px var(--r);padding:12px 18px}
+.user-q-label{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--accent2);margin-bottom:5px}
+.user-q-text{font-size:16px;font-weight:500;color:var(--t1);line-height:1.4}
+
+/* bot answer */
+.bot-ans{display:flex;flex-direction:column;gap:8px;max-width:92%}
+
+/* pipeline */
+.pipeline{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+.stage{display:flex;align-items:center;gap:3px;font-size:10px;padding:3px 9px;border-radius:20px;background:var(--c3);border:1px solid var(--border);color:var(--t3);white-space:nowrap;transition:all 0.25s}
+.stage.done{background:var(--green-dim);border-color:rgba(16,185,129,0.3);color:var(--green)}
+.stage.active{background:var(--amber-dim);border-color:rgba(245,158,11,0.3);color:var(--amber)}
+
+/* insight — big and clear */
+.insight-card{background:var(--c2);border:1px solid var(--border2);border-radius:var(--r);padding:16px 20px}
+.insight-label{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.09em;color:var(--t3);margin-bottom:8px;display:flex;align-items:center;gap:5px}
+.insight-text{font-size:17px;line-height:1.65;color:var(--t1);font-weight:400}
+
+/* result card — results first, sql second */
+.result-card{background:var(--c2);border:1px solid var(--border2);border-radius:var(--r);overflow:hidden}
+.result-tabs{display:flex;border-bottom:1px solid var(--border)}
+.rtab{flex:1;padding:8px 12px;font-size:12px;font-weight:500;text-align:center;cursor:pointer;color:var(--t3);background:transparent;border:none;border-bottom:2px solid transparent;transition:all 0.15s;display:flex;align-items:center;justify-content:center;gap:5px}
+.rtab.active{color:var(--accent2);background:var(--accent-dim);border-bottom-color:var(--accent)}
+.rtab-body{padding:14px 16px;max-height:200px;overflow-y:auto}
+.rtab-body::-webkit-scrollbar{width:3px}
+.rtab-body::-webkit-scrollbar-thumb{background:var(--border2)}
+
+/* results table */
+.result-table{width:100%;border-collapse:collapse;font-size:13px}
+.result-table th{text-align:left;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;color:var(--t3);padding:5px 10px 8px;border-bottom:1px solid var(--border2)}
+.result-table td{padding:7px 10px;border-bottom:1px solid var(--border);color:var(--t2);font-size:13px}
+.result-table tr:last-child td{border:none}
+.result-table td:last-child,.result-table th:last-child{text-align:right;color:var(--t1);font-weight:500}
+.no-rows{font-size:13px;color:var(--t3);padding:4px 0}
+
+/* sql block */
+.sql-pre{font-family:var(--mono);font-size:11.5px;color:#93c5fd;line-height:1.75;white-space:pre-wrap;word-break:break-all}
+.kw{color:#c084fc}.num{color:#34d399}.str{color:#fbbf24}
+
+/* typing */
+.typing{display:flex;gap:5px;align-items:center;padding:4px 0}
+.tdot{width:6px;height:6px;border-radius:50%;background:var(--t3);animation:tb 1.1s infinite}
+.tdot:nth-child(2){animation-delay:.18s}.tdot:nth-child(3){animation-delay:.36s}
+@keyframes tb{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}}
+
+/* error */
+.err-banner{font-size:12px;color:var(--red);padding:8px 12px;background:var(--red-dim);border-radius:var(--r-sm);border:1px solid rgba(239,68,68,0.2);display:flex;align-items:center;gap:6px}
+
+/* input */
+.inputbar{padding:13px 18px;border-top:1px solid var(--border);flex-shrink:0;display:flex;gap:10px;align-items:center}
+.input-wrap{flex:1}
+.input-wrap input{width:100%;background:var(--c3);border:1px solid var(--border2);border-radius:var(--r);padding:11px 16px;font-size:14px;color:var(--t1);outline:none;font-family:var(--font-sans);transition:border-color 0.2s}
+.input-wrap input::placeholder{color:var(--t3)}
+.input-wrap input:focus{border-color:rgba(59,130,246,0.5);background:var(--c4)}
+.send{width:40px;height:40px;border-radius:var(--r-sm);background:var(--accent);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:white;font-size:16px;transition:all 0.15s;flex-shrink:0}
+.send:hover{background:var(--accent2)}
+.send:disabled{opacity:0.3;cursor:default}
+.send:active:not(:disabled){transform:scale(0.93)}
+
+/* empty */
+.empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:30px}
+.empty-icon{font-size:36px;color:var(--t4)}
+.empty-title{font-size:16px;font-weight:500;color:var(--t2)}
+.empty-sub{font-size:13px;text-align:center;line-height:1.7;max-width:280px;color:var(--t3)}
+</style>
+
+<h2 class="sr-only">Dealer RAG BI — live conversational analytics</h2>
+
+<div class="shell">
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-icon"><i class="ti ti-chart-dots" aria-hidden="true"></i></div>
+      <div>
+        <div class="brand-title">Dealer — Delivery BI</div>
+        <div class="brand-sub">RAG · Text-to-SQL · SQLite live data</div>
+      </div>
+    </div>
+    <div class="status-pill live" id="status-pill">
+      <span class="dot-live"></span>
+      <span id="status-txt">Checking backend…</span>
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="sidebar">
+      <div class="sidebar-label">Suggested questions</div>
+      <button class="suggest-btn" onclick="q('Which model is being sold the most?')">
+        <span class="sq">Top selling model</span><span class="sl">Volume by variant</span>
+      </button>
+      <button class="suggest-btn" onclick="q('Which month had the most deliveries?')">
+        <span class="sq">Peak delivery month</span><span class="sl">Time-series trend</span>
+      </button>
+      <button class="suggest-btn" onclick="q('What percentage of deliveries were late?')">
+        <span class="sq">Late delivery rate</span><span class="sl">SLA compliance</span>
+      </button>
+      <button class="suggest-btn" onclick="q('Who is the top performing sales officer?')">
+        <span class="sq">Top sales officer</span><span class="sl">Team leaderboard</span>
+      </button>
+      <button class="suggest-btn" onclick="q('What is the average delivery lead time per model?')">
+        <span class="sq">Lead time by model</span><span class="sl">Fulfilment speed</span>
+      </button>
+      <button class="suggest-btn" onclick="q('Which location has the highest late delivery rate?')">
+        <span class="sq">Late by location</span><span class="sl">Geographic SLA</span>
+      </button>
+      <button class="suggest-btn" onclick="q('How many deliveries happened each month?')">
+        <span class="sq">Monthly volume</span><span class="sl">Growth overview</span>
+      </button>
+      <button class="suggest-btn" onclick="q('What is the total number of deliveries?')">
+        <span class="sq">Total deliveries</span><span class="sl">Overall count</span>
+      </button>
+    </div>
+
+    <div class="main">
+      <div class="messages" id="msgs">
+        <div class="empty" id="empty-state">
+          <div class="empty-icon"><i class="ti ti-database-search" aria-hidden="true"></i></div>
+          <div class="empty-title">Live data, real answers</div>
+          <div class="empty-sub">Questions run through your full RAG pipeline — retrieved schema, generated SQL, executed against SQLite, then summarised.</div>
+        </div>
+      </div>
+      <div class="inputbar">
+        <div class="input-wrap">
+          <input id="qin" type="text" placeholder="Ask about your delivery data…" onkeydown="if(event.key==='Enter')send()" />
+        </div>
+        <button class="send" id="sbtn" onclick="send()" aria-label="Send">
+          <i class="ti ti-send" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const BACKEND = 'http://localhost:8000';
+const msgs = document.getElementById('msgs');
+const qin  = document.getElementById('qin');
+const sbtn = document.getElementById('sbtn');
+const pill = document.getElementById('status-pill');
+const stxt = document.getElementById('status-txt');
+let busy = false;
+
+const STAGES = ['Retrieve','Generate SQL','Validate','Execute','Insight'];
+
+async function checkHealth(){
+  try{
+    const r = await fetch(BACKEND+'/health',{signal:AbortSignal.timeout(3000)});
+    const d = await r.json();
+    if(d.status==='ok'){pill.className='status-pill live';stxt.textContent='Backend live · localhost:8000';}
+    else throw 0;
+  }catch{pill.className='status-pill err';stxt.textContent='Backend offline';}
+}
+checkHealth();
+
+function q(t){qin.value=t;qin.focus();}
+function sl(ms){return new Promise(r=>setTimeout(r,ms));}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function scroll(){msgs.scrollTop=msgs.scrollHeight;}
+
+function killEmpty(){const e=document.getElementById('empty-state');if(e)e.remove();}
+
+function renderPipeline(pip, active){
+  pip.innerHTML = STAGES.map((s,i)=>{
+    const cls=i<active?'done':i===active?'active':'';
+    const icon=i<active?'<i class="ti ti-check" style="font-size:9px"></i>':
+               i===active?'<i class="ti ti-loader-2" style="font-size:9px"></i>':'';
+    return `<div class="stage ${cls}">${icon}${s}</div>`;
+  }).join('');
+}
+
+function hlSQL(sql){
+  return sql
+    .replace(/\b(SELECT|FROM|WHERE|GROUP\s+BY|ORDER\s+BY|LIMIT|AS|CASE|WHEN|THEN|ELSE|END|COUNT|SUM|AVG|MIN|MAX|ROUND|HAVING|JOIN|ON|AND|OR|NOT|DISTINCT|IN|IS|NULL|BY)\b/gi,
+      m=>`<span class="kw">${m}</span>`)
+    .replace(/\b(\d+\.?\d*)\b/g,'<span class="num">$1</span>')
+    .replace(/'([^']*)'/g,'<span class="str">\'$1\'</span>');
+}
+
+function switchTab(btn, show, hide){
+  const card=btn.closest('.result-card');
+  card.querySelectorAll('.rtab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(show).style.display='block';
+  document.getElementById(hide).style.display='none';
+}
+
+async function send(){
+  if(busy)return;
+  const question=qin.value.trim();if(!question)return;
+  qin.value='';busy=true;sbtn.disabled=true;
+  killEmpty();
+
+  // user bubble
+  const pair=document.createElement('div');pair.className='msg-pair';
+  pair.innerHTML=`<div class="user-q">
+    <div class="user-q-label"><i class="ti ti-user" style="font-size:10px"></i> You</div>
+    <div class="user-q-text">${esc(question)}</div>
+  </div>`;
+  msgs.appendChild(pair);scroll();
+
+  // bot shell
+  const bot=document.createElement('div');bot.className='bot-ans';
+  const pip=document.createElement('div');pip.className='pipeline';
+  renderPipeline(pip,0);
+  const loading=document.createElement('div');
+  loading.className='insight-card';
+  loading.innerHTML=`<div class="insight-label"><i class="ti ti-sparkles" aria-hidden="true"></i>Answer</div>
+    <div class="typing"><div class="tdot"></div><div class="tdot"></div><div class="tdot"></div></div>`;
+  bot.appendChild(pip);bot.appendChild(loading);
+  pair.appendChild(bot);scroll();
+
+  let insight='',sql='',rows=[],err=null;
+
+  try{
+    const stageAnim=(async()=>{
+      await sl(300);renderPipeline(pip,1);
+      await sl(400);renderPipeline(pip,2);
+      await sl(300);renderPipeline(pip,3);
+    })();
+
+    const res=await fetch(BACKEND+'/ask',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({question})
+    });
+    if(!res.ok)throw new Error(`Backend ${res.status}`);
+    const data=await res.json();
+    await stageAnim;
+    renderPipeline(pip,4);await sl(200);
+    renderPipeline(pip,5);
+
+    insight=data.insight||'No insight returned.';
+    sql=data.sql||'';
+    rows=data.rows||[];
+    err=data.error||null;
+  }catch(e){
+    renderPipeline(pip,5);
+    insight='Could not reach the backend. Check uvicorn is running on localhost:8000.';
+    err=e.message;
+    pill.className='status-pill err';stxt.textContent='Backend offline';
+  }
+
+  // build final answer
+  const uid='r'+Math.random().toString(36).slice(2,7);
+  const hasRows=rows&&rows.length>0;
+  const cols=hasRows?Object.keys(rows[0]):[];
+  const tableHTML=hasRows
+    ?`<table class="result-table">
+        <thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead>
+        <tbody>${rows.slice(0,20).map(r=>`<tr>${cols.map(c=>`<td>${esc(r[c]??'-')}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table>`
+    :'<div class="no-rows">No rows returned.</div>';
+
+  loading.innerHTML=`
+    <div class="insight-label"><i class="ti ti-sparkles" aria-hidden="true"></i>Answer</div>
+    <div class="insight-text">${esc(insight)}</div>
+  `;
+
+  if(sql){
+    const rc=document.createElement('div');rc.className='result-card';
+    rc.innerHTML=`
+      <div class="result-tabs">
+        <button class="rtab active" onclick="switchTab(this,'rows-${uid}','sql-${uid}')">
+          <i class="ti ti-table" style="font-size:12px"></i>Results${hasRows?' ('+rows.length+')':''}
+        </button>
+        <button class="rtab" onclick="switchTab(this,'sql-${uid}','rows-${uid}')">
+          <i class="ti ti-code" style="font-size:12px"></i>SQL
+        </button>
+      </div>
+      <div class="rtab-body" id="rows-${uid}">${tableHTML}</div>
+      <div class="rtab-body" id="sql-${uid}" style="display:none"><pre class="sql-pre">${hlSQL(esc(sql))}</pre></div>
+    `;
+    bot.appendChild(rc);
+  }
+
+  if(err){
+    const eb=document.createElement('div');eb.className='err-banner';
+    eb.innerHTML=`<i class="ti ti-alert-triangle" style="font-size:12px"></i>${esc(err)}`;
+    bot.appendChild(eb);
+  }
+
+  scroll();
+  busy=false;sbtn.disabled=false;qin.focus();
+}
+</script>
